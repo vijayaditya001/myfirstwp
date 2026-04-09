@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hungry Lens — Food Stories & Recipes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --warm-white: #fff9f3;
+    --ink: #1a1208;
+    --muted: #7a6a55;
+    --accent: #c94f2c;
+    --accent-light: #f2e0d8;
+    --gold: #d4a843;
+    --border: #e8dfd0;
+    --card-bg: #fff;
+    --section-bg: #f5efe6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 5% 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f2e0d8 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(201,79,44,0.3);
+  }
+
+  .btn-primary:hover { background: #b03d20; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,79,44,0.35); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero-img-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px 160px;
+    gap: 12px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    background: var(--border);
+  }
+
+  .hero-img:first-child { grid-row: 1 / 3; }
+
+  .hero-img svg { width: 100%; height: 100%; }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -20px; left: 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+
+  .hero-badge strong { display: block; font-size: 1.4rem; color: var(--ink); font-family: 'Playfair Display', serif; }
+
+  /* ── SECTIONS GENERIC ── */
+  section { padding: 6rem 5%; }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 3rem;
+    color: var(--ink);
+  }
+
+  /* ── CATEGORIES ── */
+  #categories { background: var(--warm-white); }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .cat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem 1.25rem;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .cat-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+
+  .cat-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .cat-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .cat-count { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── BLOGS ── */
+  #blogs { background: var(--cream); }
+
+  .blog-filter {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .filter-btn {
+    padding: 7px 18px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .blog-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.1); border-color: var(--accent); }
+
+  .blog-thumb {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .play-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: rgba(201,79,44,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .play-btn svg { width: 18px; fill: #fff; margin-left: 3px; }
+
+  .blog-card:hover .play-btn { opacity: 1; }
+
+  .blog-body { padding: 1.25rem 1.25rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+
+  .blog-category {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .blog-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    flex: 1;
+  }
+
+  .blog-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .blog-date { font-size: 0.78rem; color: var(--muted); }
+
+  .yt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .yt-link:hover { gap: 10px; }
+
+  .yt-link svg { width: 16px; }
+
+  /* ── FEATURED ── */
+  #featured { background: var(--section-bg); }
+
+  .featured-wrap {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .featured-img {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    height: 400px;
+    background: #e8dfd0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7rem;
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: 20px; left: 20px;
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+
+  .featured-info .blog-category { font-size: 0.8rem; margin-bottom: 1rem; }
+
+  .featured-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  .featured-info p { color: var(--muted); margin-bottom: 2rem; line-height: 1.9; }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--ink);
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  #about .section-label { color: var(--gold); }
+  #about .section-title { color: #fff; margin-bottom: 1.5rem; }
+
+  .about-text { color: rgba(255,255,255,0.65); line-height: 1.9; margin-bottom: 2rem; }
+
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+  }
+
+  .stat-box .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-box .lbl { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+
+  /* ── COMMENTS ── */
+  #comments { background: var(--warm-white); }
+
+  .comments-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .comment-form {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+
+  .comment-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { margin-bottom: 1.25rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.04em;
+  }
+
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--accent);
+  }
+
+  .form-group textarea { height: 110px; resize: vertical; }
+
+  .rating-row { display: flex; gap: 6px; margin-bottom: 1.25rem; }
+
+  .star {
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--border);
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .star.active, .star:hover { color: var(--gold); transform: scale(1.15); }
+
+  .comments-list h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  .comment-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.2s;
+  }
+
+  .comment-item:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.06); }
+
+  .comment-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    color: #fff;
+  }
+
+  .comment-name { font-weight: 500; font-size: 0.95rem; color: var(--ink); }
+
+  .comment-date { font-size: 0.75rem; color: var(--muted); }
+
+  .comment-stars { font-size: 0.9rem; color: var(--gold); margin-left: auto; }
+
+  .comment-text { font-size: 0.9rem; color: var(--muted); line-height: 1.75; }
+
+  .comment-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 2px 10px;
+    border-radius: 100px;
+    margin-top: 0.6rem;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #fff;
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  .footer-links { display: flex; gap: 1.5rem; }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.35s;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── MOBILE NAV DRAWER ── */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5%;
+    z-index: 99;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { font-size: 1rem; color: var(--ink); text-decoration: none; font-weight: 500; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { grid-template-columns: 1fr; padding: 5rem 5% 3rem; min-height: unset; gap: 2.5rem; }
+    .hero-img-grid { grid-template-rows: 180px 130px; }
+    .featured-wrap { grid-template-columns: 1fr; }
+    #about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .comments-layout { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .blog-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .about-visual { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-text > * { animation: fadeUp 0.7s ease both; }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.22s; }
+  .hero-desc { animation-delay: 0.34s; }
+  .hero-cta { animation-delay: 0.46s; }
+  .hero-visual { animation: fadeUp 0.9s 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">The Hungry<span>.</span>Lens</a>
+  <ul class="nav-links">
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#blogs">Blogs</a></li>
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#comments">Comments</a></li>
+  </ul>
+  <a href="https://youtube.com/@yourchannel" target="_blank" class="btn btn-primary" style="padding:9px 20px;font-size:0.82rem;">
+    <svg width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.75 15.5V8.5l6.25 3.5-6.25 3.5z"/></svg>
+    Subscribe
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#categories" onclick="closeMobileNav()">Categories</a>
+  <a href="#blogs" onclick="closeMobileNav()">Blogs</a>
+  <a href="#featured" onclick="closeMobileNav()">Featured</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#comments" onclick="closeMobileNav()">Leave a Comment</a>
+  <a href="https://youtube.com/@yourychannel" target="_blank" style="color: var(--accent);">YouTube Channel ↗</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">Food Stories from the Heart</span>
+    <h1>Real Flavours,<br><em>Real Stories.</em></h1>
+    <p class="hero-desc">From smoky street food to slow-cooked Sunday feasts — every video is a journey through taste, culture, and obsession.</p>
+    <div class="hero-cta">
+      <a href="#blogs" class="btn btn-primary">Explore Blogs</a>
+      <a href="https://youtube.com/@yourchannel" target="_blank" class="btn btn-outline">Watch on YouTube ↗</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-grid">
+      <div class="hero-thumb" style="background:#f5efe6;display:flex;align-items:center;justify-content:center;font-size:5rem;border-radius:12px;">🍛</div>
+      <div class="hero-thumb" style="background:#faeeda;display:flex;align-items:center;justify-content:center;font-size:3.5rem;border-radius:10px;">🍜</div>
+      <div class="hero-thumb" style="background:#f2e0d8;display:flex;align-items:center;justify-content:center;font-size:3.5rem;border-radius:10px;">🥗</div>
+    </div>
+    <div class="hero-badge" style="display:flex;gap:1.5rem;align-items:center;margin-top:1rem;">
+      <div><strong>48+</strong><span style="font-size:0.8rem;color:var(--muted);">Video Blogs</span></div>
+      <div style="width:1px;height:36px;background:var(--border);"></div>
+      <div><strong>12k+</strong><span style="font-size:0.8rem;color:var(--muted);">Subscribers</span></div>
+      <div style="width:1px;height:36px;background:var(--border);"></div>
+      <div><strong>5★</strong><span style="font-size:0.8rem;color:var(--muted);">Avg Rating</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <p class="section-label">Browse by type</p>
+  <h2 class="section-title">What are you craving?</h2>
+  <div class="cat-grid">
+    <a href="#blogs" class="cat-card" data-filter="Street Food">
+      <div class="cat-icon" style="background:#f5efe6;">🌮</div>
+      <span class="cat-name">Street Food</span>
+      <span class="cat-count">14 videos</span>
+    </a>
+    <a href="#blogs" class="cat-card" data-filter="Recipes">
+      <div class="cat-icon" style="background:#faeeda;">📖</div>
+      <span class="cat-name">Recipes</span>
+      <span class="cat-count">18 videos</span>
+    </a>
+    <a href="#blogs" class="cat-card" data-filter="Travel Eats">
+      <div class="cat-icon" style="background:#e1f5ee;">✈️</div>
+      <span class="cat-name">Travel Eats</span>
+      <span class="cat-count">9 videos</span>
+    </a>
+    <a href="#blogs" class="cat-card" data-filter="Desserts">
+      <div class="cat-icon" style="background:#f2e0d8;">🍰</div>
+      <span class="cat-name">Desserts</span>
+      <span class="cat-count">7 videos</span>
+    </a>
+    <a href="#blogs" class="cat-card" data-filter="Healthy">
+      <div class="cat-icon" style="background:#eaf3de;">🥗</div>
+      <span class="cat-name">Healthy Bites</span>
+      <span class="cat-count">6 videos</span>
+    </a>
+    <a href="#blogs" class="cat-card" data-filter="Quick Meals">
+      <div class="cat-icon" style="background:#e6f1fb;">⚡</div>
+      <span class="cat-name">Quick Meals</span>
+      <span class="cat-count">11 videos</span>
+    </a>
+  </div>
+</section>
+
+<!-- BLOGS -->
+<section id="blogs">
+  <p class="section-label">Latest episodes</p>
+  <h2 class="section-title">Video Food Blogs</h2>
+  <div class="blog-filter">
+    <button class="filter-btn active" data-cat="All">All</button>
+    <button class="filter-btn" data-cat="Street Food">Street Food</button>
+    <button class="filter-btn" data-cat="Recipes">Recipes</button>
+    <button class="filter-btn" data-cat="Travel Eats">Travel Eats</button>
+    <button class="filter-btn" data-cat="Desserts">Desserts</button>
+    <button class="filter-btn" data-cat="Healthy">Healthy</button>
+    <button class="filter-btn" data-cat="Quick Meals">Quick Meals</button>
+  </div>
+  <div class="blog-grid" id="blogGrid"></div>
+</section>
+
+<!-- FEATURED -->
+<section id="featured">
+  <div class="featured-wrap">
+    <div class="featured-img">
+      🍲
+      <span class="featured-badge">⭐ Editor's Pick</span>
+    </div>
+    <div class="featured-info">
+      <p class="section-label">Featured Video</p>
+      <span class="blog-category">Street Food</span>
+      <h3>48 Hours Eating Only Street Food in Old Delhi</h3>
+      <p>I spent two full days wandering the labyrinthine lanes of Chandni Chowk, eating nothing but street food — from crispy jalebis at dawn to buttery parathas past midnight. This is the story of my stomach and soul.</p>
+      <a href="https://youtu.be/example" target="_blank" class="btn btn-primary">
+        <svg width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.75 15.5V8.5l6.25 3.5-6.25 3.5z"/></svg>
+        Watch Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <p class="section-label">The Creator</p>
+    <h2 class="section-title">Food is my love language.</h2>
+    <p class="about-text">Hey! I'm a food enthusiast, storyteller, and obsessive home cook. What started as a personal diary of meals has grown into a community of passionate food lovers who believe that every dish has a story worth telling.</p>
+    <p class="about-text">I travel, cook, eat, and film everything — from roadside dhabas to home kitchens in remote villages. My mission: to celebrate real food, real people, real flavour.</p>
+    <a href="https://youtube.com/@yourchannel" target="_blank" class="btn" style="background:var(--accent);color:#fff;margin-top:0.5rem;">Watch My Journey ↗</a>
+  </div>
+  <div class="about-visual">
+    <div class="stat-box"><span class="num">48+</span><span class="lbl">Videos Published</span></div>
+    <div class="stat-box"><span class="num">12k</span><span class="lbl">Subscribers</span></div>
+    <div class="stat-box"><span class="num">26</span><span class="lbl">Cities Explored</span></div>
+    <div class="stat-box"><span class="num">500+</span><span class="lbl">Dishes Tried</span></div>
+  </div>
+</section>
+
+<!-- COMMENTS -->
+<section id="comments">
+  <p class="section-label">Community</p>
+  <h2 class="section-title">Leave a Comment</h2>
+  <div class="comments-layout">
+    <div class="comment-form">
+      <h3>Share your thoughts 💬</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="commenterName" placeholder="e.g. Aryan Shah">
+        </div>
+        <div class="form-group">
+          <label>Email (optional)</label>
+          <input type="email" id="commenterEmail" placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Related Video</label>
+        <select id="commenterVideo">
+          <option value="">— Pick a video —</option>
+          <option>48 Hours Eating Only Street Food in Old Delhi</option>
+          <option>5-Ingredient Pasta That Slaps Every Time</option>
+          <option>Trying 10 Cloud Kitchens in Mumbai</option>
+          <option>How My Dadi Makes the Best Biryani</option>
+          <option>Zero-Oil Cooking Challenge (It's Possible!)</option>
+          <option>Street Desserts of Varanasi</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Rating</label>
+        <div class="rating-row" id="ratingRow">
+          <span class="star" data-val="1">★</span>
+          <span class="star" data-val="2">★</span>
+          <span class="star" data-val="3">★</span>
+          <span class="star" data-val="4">★</span>
+          <span class="star" data-val="5">★</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Comment</label>
+        <textarea id="commenterText" placeholder="What did you think? Did you try the recipe?"></textarea>
+      </div>
+      <button class="btn btn-primary" id="submitComment" style="width:100%;justify-content:center;">Post Comment</button>
+    </div>
+
+    <div>
+      <h3 id="commentCountTitle">Reader Comments (3)</h3>
+      <div id="commentsList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">The Hungry<span>.</span>Lens</div>
+  <div class="footer-links">
+    <a href="https://youtube.com/@yourchannel" target="_blank">YouTube</a>
+    <a href="#blogs">Blogs</a>
+    <a href="#about">About</a>
+    <a href="#comments">Contact</a>
+  </div>
+  <span style="font-size:0.8rem;">© 2025 The Hungry Lens. Made with 🍴 & love.</span>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Comment posted successfully!</div>
+
+<script>
+// ── DATA ──
+const blogs = [
+  { title: "48 Hours Eating Only Street Food in Old Delhi", cat: "Street Food", date: "Mar 28, 2025", emoji: "🌮", ytUrl: "https://youtu.be/example1", desc: "Chandni Chowk, jalebis, paranthe wali gali — the full story." },
+  { title: "5-Ingredient Pasta That Slaps Every Time", cat: "Recipes", date: "Mar 14, 2025", emoji: "🍝", ytUrl: "https://youtu.be/example2", desc: "Simple, quick, devastatingly good. No fancy stuff needed." },
+  { title: "Trying 10 Cloud Kitchens in Mumbai in One Day", cat: "Travel Eats", date: "Feb 28, 2025", emoji: "🏙️", ytUrl: "https://youtu.be/example3", desc: "Which delivery kitchen lives up to the hype? I found out." },
+  { title: "How My Dadi Makes the Best Biryani", cat: "Recipes", date: "Feb 10, 2025", emoji: "🍛", ytUrl: "https://youtu.be/example4", desc: "A recipe passed down three generations. I finally filmed it." },
+  { title: "Zero-Oil Cooking Challenge: 7 Days", cat: "Healthy", date: "Jan 25, 2025", emoji: "🥦", ytUrl: "https://youtu.be/example5", desc: "Can food taste good without a drop of oil? I was surprised." },
+  { title: "Street Desserts of Varanasi: A Sweet Journey", cat: "Desserts", date: "Jan 8, 2025", emoji: "🍮", ytUrl: "https://youtu.be/example6", desc: "Malaiyo, rabri, and more — Varanasi has the best sweets." },
+  { title: "15-Minute Dinner Ideas for Crazy Weeknights", cat: "Quick Meals", date: "Dec 18, 2024", emoji: "⚡", ytUrl: "https://youtu.be/example7", desc: "Fast, filling, and actually delicious. Tested on real nights." },
+  { title: "The Best Pani Puri I've Ever Had (And Where)", cat: "Street Food", date: "Dec 1, 2024", emoji: "💧", ytUrl: "https://youtu.be/example8", desc: "A city-by-city breakdown of the best pani puri joints." },
+  { title: "Mango Desserts: A Summer Special", cat: "Desserts", date: "Nov 15, 2024", emoji: "🥭", ytUrl: "https://youtu.be/example9", desc: "Five ways to turn a mango into something unforgettable." },
+];
+
+const thumbColors = ["#f5efe6","#faeeda","#e1f5ee","#f2e0d8","#eaf3de","#e6f1fb","#fbeaf0","#faece7","#faeeda"];
+
+let activeFilter = "All";
+const grid = document.getElementById("blogGrid");
+
+function renderBlogs() {
+  const filtered = activeFilter === "All" ? blogs : blogs.filter(b => b.cat === activeFilter);
+  grid.innerHTML = filtered.map((b, i) => `
+    <div class="blog-card">
+      <div class="blog-thumb" style="background:${thumbColors[i % thumbColors.length]}">
+        ${b.emoji}
+        <div class="play-btn"><svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z"/></svg></div>
+      </div>
+      <div class="blog-body">
+        <span class="blog-category">${b.cat}</span>
+        <p class="blog-title">${b.title}</p>
+        <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;">${b.desc}</p>
+        <div class="blog-meta">
+          <span class="blog-date">${b.date}</span>
+          <a href="${b.ytUrl}" target="_blank" class="yt-link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.75 15.5V8.5l6.25 3.5-6.25 3.5z"/></svg>
+            Watch →
+          </a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.cat;
+    renderBlogs();
+  });
+});
+
+document.querySelectorAll('.cat-card').forEach(card => {
+  card.addEventListener('click', e => {
+    e.preventDefault();
+    const f = card.dataset.filter;
+    activeFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.cat === f);
+    });
+    renderBlogs();
+    document.getElementById('blogs').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+renderBlogs();
+
+// ── COMMENTS ──
+const avatarColors = ['#c94f2c','#d4a843','#0f6e56','#185fa5','#993556','#534ab7'];
+
+const seedComments = [
+  { name: "Priya M.", text: "The Delhi street food video genuinely made me tear up. You captured the essence of the city perfectly!", video: "48 Hours Eating Only Street Food in Old Delhi", stars: 5, date: "Apr 2, 2025" },
+  { name: "Rohit K.", text: "Tried your 5-ingredient pasta last night and my family couldn't believe it was homemade. Game changer!", video: "5-Ingredient Pasta That Slaps Every Time", stars: 5, date: "Mar 30, 2025" },
+  { name: "Aisha B.", text: "Love the zero oil challenge. Would love a follow-up on zero-sugar cooking too!", video: "Zero-Oil Cooking Challenge: 7 Days", stars: 4, date: "Mar 20, 2025" },
+];
+
+let comments = [...seedComments];
+
+function getInitials(name) { return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2); }
+
+function renderComments() {
+  const list = document.getElementById('commentsList');
+  const title = document.getElementById('commentCountTitle');
+  title.textContent = `Reader Comments (${comments.length})`;
+  list.innerHTML = comments.map((c, i) => `
+    <div class="comment-item">
+      <div class="comment-header">
+        <div class="avatar" style="background:${avatarColors[i % avatarColors.length]}">${getInitials(c.name)}</div>
+        <div>
+          <div class="comment-name">${c.name}</div>
+          <div class="comment-date">${c.date}</div>
+        </div>
+        <div class="comment-stars">${'★'.repeat(c.stars)}${'☆'.repeat(5-c.stars)}</div>
+      </div>
+      <p class="comment-text">${c.text}</p>
+      ${c.video ? `<span class="comment-tag">Re: ${c.video}</span>` : ''}
+    </div>
+  `).join('');
+}
+
+renderComments();
+
+// Stars
+let selectedRating = 0;
+document.querySelectorAll('.star').forEach(star => {
+  star.addEventListener('click', () => {
+    selectedRating = +star.dataset.val;
+    document.querySelectorAll('.star').forEach(s => s.classList.toggle('active', +s.dataset.val <= selectedRating));
+  });
+  star.addEventListener('mouseover', () => {
+    document.querySelectorAll('.star').forEach(s => s.style.color = +s.dataset.val <= +star.dataset.val ? 'var(--gold)' : 'var(--border)');
+  });
+  star.addEventListener('mouseout', () => {
+    document.querySelectorAll('.star').forEach(s => s.style.color = +s.dataset.val <= selectedRating ? 'var(--gold)' : 'var(--border)');
+  });
+});
+
+document.getElementById('submitComment').addEventListener('click', () => {
+  const name = document.getElementById('commenterName').value.trim();
+  const text = document.getElementById('commenterText').value.trim();
+  const video = document.getElementById('commenterVideo').value;
+  if (!name || !text) { alert('Please fill in your name and comment.'); return; }
+  comments.unshift({ name, text, video, stars: selectedRating || 5, date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) });
+  renderComments();
+  document.getElementById('commenterName').value = '';
+  document.getElementById('commenterText').value = '';
+  document.getElementById('commenterEmail').value = '';
+  document.getElementById('commenterVideo').value = '';
+  selectedRating = 0;
+  document.querySelectorAll('.star').forEach(s => { s.classList.remove('active'); s.style.color = 'var(--border)'; });
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+});
+
+// ── HAMBURGER ──
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+</script>
+</body>
+</html>
